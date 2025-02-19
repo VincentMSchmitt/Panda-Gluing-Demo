@@ -1,0 +1,30 @@
+<sdf version="1.6">
+  <!-- workpiece_top -->
+  <model name="workpiece_top">
+    <!-- Is the model Static? -->
+    <static>true</static>
+    <!-- Position and orientation of the model -->
+    <pose>0.5 0.25 0 0 0 0</pose>  <!-- x y z roll pitch yaw -->
+    <link name="world">
+      <visual name="visual">
+        <geometry>
+          <mesh>
+            <uri>file:///home/vincent/ws_moveit/src/engineerium_glueing/src/models/workpiece_top.dae</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>  <!-- standard material (Color) -->
+          <diffuse>1 1 1 1</diffuse>  <!-- standard material (Color) -->
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <mesh>
+            <uri>file:///home/vincent/ws_moveit/src/engineerium_glueing/src/models/workpiece_top.dae</uri>
+          </mesh>
+        </geometry>
+      </collision>
+    </link>
+  </model>
+
+</sdf>

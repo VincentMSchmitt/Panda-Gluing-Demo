@@ -1,0 +1,25 @@
+<launch>
+  <!-- Include the demo_gazebo.launch from the panda_moveit_config package -->
+  <include file="$(find panda_moveit_config)/launch/demo_gazebo.launch"/>
+
+  <!-- Spawn the mounting plate model -->
+  <node name="spawn_mounting_plate" pkg="gazebo_ros" type="spawn_model" args="-file /home/vincent/ws_moveit/src/engineerium_glueing/src/models/gazebo/mounting_plate.sdf -sdf -model mounting_plate"/>
+
+  <!-- Spawn the storage_nozzle model -->
+  <node name="spawn_storage_nozzle" pkg="gazebo_ros" type="spawn_model" args="-file /home/vincent/ws_moveit/src/engineerium_glueing/src/models/gazebo/storage_nozzle.sdf -sdf -model storage_nozzle"/>
+
+  <!-- Spawn the storage_workpiece_bottom model -->
+  <node name="spawn_storage_workpiece_bottom" pkg="gazebo_ros" type="spawn_model" args="-file /home/vincent/ws_moveit/src/engineerium_glueing/src/models/gazebo/storage_workpiece_bottom.sdf -sdf -model storage_workpiece_bottom"/>
+
+  <!-- Spawn the storage_workpiece_top model -->
+  <node name="spawn_storage_workpiece_top" pkg="gazebo_ros" type="spawn_model" args="-file /home/vincent/ws_moveit/src/engineerium_glueing/src/models/gazebo/storage_workpiece_top.sdf -sdf -model storage_workpiece_top"/>
+
+  <!-- Spawn the nozzle model -->
+  <node name="spawn_nozzle" pkg="gazebo_ros" type="spawn_model" args="-file /home/vincent/ws_moveit/src/engineerium_glueing/src/models/gazebo/nozzle.sdf -sdf -model nozzle"/>
+
+  <!-- Spawn the workpiece_bottom model -->
+  <node name="spawn_workpiece_bottom" pkg="gazebo_ros" type="spawn_model" args="-file /home/vincent/ws_moveit/src/engineerium_glueing/src/models/gazebo/workpiece_bottom.sdf -sdf -model workpiece_bottom"/>
+
+  <!-- Spawn the workpiece_top model -->
+  <node name="spawn_workpiece_top" pkg="gazebo_ros" type="spawn_model" args="-file /home/vincent/ws_moveit/src/engineerium_glueing/src/models/gazebo/workpiece_top.sdf -sdf -model workpiece_top"/>
+</launch>
