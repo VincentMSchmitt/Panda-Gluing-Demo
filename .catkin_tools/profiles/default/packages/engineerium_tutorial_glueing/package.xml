@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>engineerium_tutorial_glueing</name>
+  <version>0.1.3</version>
+  <description>The engineerium_tutorial_glueing package</description>
+  <maintainer email="schmittv@hs-pforzheim.de">Vincent Schmitt</maintainer>
+  <license>TODO</license>
+  <author email="schmittv@hs-pforzheim.de">Vincent Schmitt</author>
+
+  <!-- Buildtool Dependencies -->
+  <buildtool_depend>catkin</buildtool_depend>
+  <!-- Build Dependencies -->
+  <build_depend>rospy</build_depend>
+  <build_depend>rviz</build_depend>
+  <build_depend>moveit_commander</build_depend>
+  <build_depend>moveit_ros_planning_interface</build_depend>
+  <build_depend>std_msgs</build_depend>
+  <build_depend>geometry_msgs</build_depend>
+  <!-- Build Export Dependencies -->
+  <build_export_depend>rospy</build_export_depend>
+  <build_export_depend>rviz</build_export_depend>
+  <build_export_depend>moveit_commander</build_export_depend>
+  <build_export_depend>moveit_ros_planning_interface</build_export_depend>
+  <build_export_depend>std_msgs</build_export_depend>
+  <build_export_depend>geometry_msgs</build_export_depend>
+  <!-- Exec Dependencies -->
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>rviz</exec_depend>
+  <exec_depend>moveit_commander</exec_depend>
+  <exec_depend>moveit_ros_planning_interface</exec_depend>
+  <exec_depend>roscpp</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+
+  <!-- The export tag contains other, unspecified, tags -->
+  <export>
+    <!-- Other tools can request additional information be placed here -->
+    <build_type>catkin</build_type>
+  </export>
+</package>
