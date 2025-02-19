@@ -18,7 +18,6 @@ from glueing_mesh_spawner import MeshSpawner
 from glueing_panda_arm import PandaArm
 from glueing_panda_hand import PandaHand
 
-# TODO: Add MQTT and its Functionality
 # TODO: Add Support for Gazebo
 
 def main(arm_group_name, hand_group_name):
