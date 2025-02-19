@@ -17,6 +17,9 @@ msg/_*.py
 build_isolated/
 devel_isolated/
 
+# VSC
+.vscode
+
 # Ignore all packages but my own
 src/*
 !src/engineerium_glueing
