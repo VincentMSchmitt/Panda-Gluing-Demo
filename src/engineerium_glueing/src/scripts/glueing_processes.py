@@ -22,13 +22,13 @@ def spawn_objects(ms):
     :returns: Scene-Objects of the meshes.
     """
     objects = {
-        "wp_storage_bottom": ms.spawn_model("src/CollisionObjects/storage_workpiece_bottom.dae", position=(0.5,-0.25,0)),
-        "wp_bottom": ms.spawn_model("src/CollisionObjects/workpiece_bottom.dae", position=(0.5,-0.25,0), orientation=(0,0,pi)),
-        "wp_storage_top": ms.spawn_model("src/CollisionObjects/storage_workpiece_top.dae", position=(0.5,0.25,0)),
-        "wp_top": ms.spawn_model("src/CollisionObjects/workpiece_top.dae", position=(0.5,0.25,0)),
-        "wp_storage_nozzle": ms.spawn_model("src/CollisionObjects/storage_nozzle.dae", position=(0.0,-0.5,0.085)),
-        "nozzle": ms.spawn_model("src/CollisionObjects/nozzle.dae", position=(0,-0.5,0.085)),
-        "mounting_plate": ms.spawn_model("src/CollisionObjects/mounting_plate.dae", position=(0.5,0,0.005)),
+        "wp_storage_bottom": ms.spawn_model("src/models/storage_workpiece_bottom.dae", position=(0.5,-0.25,0)),
+        "wp_bottom": ms.spawn_model("src/models/workpiece_bottom.dae", position=(0.5,-0.25,0), orientation=(0,0,pi)),
+        "wp_storage_top": ms.spawn_model("src/models/storage_workpiece_top.dae", position=(0.5,0.25,0)),
+        "wp_top": ms.spawn_model("src/models/workpiece_top.dae", position=(0.5,0.25,0)),
+        "wp_storage_nozzle": ms.spawn_model("src/models/storage_nozzle.dae", position=(0.0,-0.5,0.085)),
+        "nozzle": ms.spawn_model("src/models/nozzle.dae", position=(0,-0.5,0.085)),
+        "mounting_plate": ms.spawn_model("src/models/mounting_plate.dae", position=(0.5,0,0.005)),
     }
     rospy.loginfo("Glueing: Spawning models completed.")
     return objects
@@ -87,7 +87,7 @@ def assamble(panda_arm,
         panda_hand.move_grippers(0.02)
         ms.remove_model(wp_storage_bottom)
         panda_arm.move_linear_z(0.1)
-        wp_storage_bottom = ms.spawn_model('src/CollisionObjects/storage_workpiece_bottom.dae',
+        wp_storage_bottom = ms.spawn_model('src/models/storage_workpiece_bottom.dae',
                                            position=(0.5,-0.25,0), orientation=(0,0,0))
 
         # Step 2: Add wp_bottom to the mounting_plate
@@ -97,7 +97,7 @@ def assamble(panda_arm,
         ms.remove_model(wp_bottom)
         panda_arm.move_linear_x(-0.1)
         panda_hand.move_grippers(0.04)
-        wp_bottom = ms.spawn_model('src/CollisionObjects/workpiece_bottom.dae', 
+        wp_bottom = ms.spawn_model('src/models/workpiece_bottom.dae', 
                             position=(0.5,0.0,0.005), orientation=(0,0,pi))
         panda_arm.move_linear_z(0.1)
 
@@ -110,7 +110,7 @@ def assamble(panda_arm,
         panda_hand.move_grippers(0.015)
         ms.remove_model(wp_storage_nozzle)
         panda_arm.move_linear_z(0.1)
-        wp_storage_nozzle = ms.spawn_model('src/CollisionObjects/storage_nozzle.dae',
+        wp_storage_nozzle = ms.spawn_model('src/models/storage_nozzle.dae',
                                            position=(0.0,-0.5,0.085))
 
         # Step 4: Glue
@@ -135,7 +135,7 @@ def assamble(panda_arm,
         panda_arm.move_to_object(wp_storage_nozzle, z_offset=0.25, rotation_deg=45.0)
         ms.remove_model(wp_storage_nozzle)
         panda_arm.move_linear_z(-0.1)
-        wp_storage_nozzle = ms.spawn_model('src/CollisionObjects/storage_nozzle.dae', 
+        wp_storage_nozzle = ms.spawn_model('src/models/storage_nozzle.dae', 
                                            position=(0.0,-0.5,0.085))
         panda_hand.move_grippers(0.04)
         panda_hand.detach_hand(nozzle)
@@ -149,7 +149,7 @@ def assamble(panda_arm,
         panda_hand.move_grippers(0.01)
         ms.remove_model(wp_storage_top)
         panda_arm.move_linear_z(0.1)
-        wp_storage_top = ms.spawn_model('src/CollisionObjects/storage_workpiece_top.dae', 
+        wp_storage_top = ms.spawn_model('src/models/storage_workpiece_top.dae', 
                                         position=(0.5,0.25,0))
 
         # Step 7: Add wp_top to wp_bottom
@@ -160,7 +160,7 @@ def assamble(panda_arm,
         ms.remove_model(wp_top)
         panda_arm.move_linear_z(-0.07)
         panda_hand.move_grippers(0.04)
-        wp_top = ms.spawn_model('src/CollisionObjects/workpiece_top.dae', 
+        wp_top = ms.spawn_model('src/models/workpiece_top.dae', 
                                 position=(0.5,0.0,0.005), orientation=(0,0,pi))
         panda_arm.move_linear_z(0.1)
 
@@ -219,7 +219,7 @@ def disassamble(panda_arm,
         panda_hand.move_grippers(0.01)
         ms.remove_model(wp_bottom)
         panda_arm.move_linear_z(0.1)
-        wp_bottom = ms.spawn_model('src/CollisionObjects/workpiece_bottom.dae', 
+        wp_bottom = ms.spawn_model('src/models/workpiece_bottom.dae', 
                                    position=(0.5,0.0,0.005), orientation=(0,0,pi))
 
         # Step 2: Drop off wp_top at wp_storage_top
@@ -229,7 +229,7 @@ def disassamble(panda_arm,
         panda_arm.move_linear_z(-0.065)
         panda_hand.move_grippers(0.04)
         panda_hand.detach_hand(wp_top)
-        wp_storage_top = ms.spawn_model('src/CollisionObjects/storage_workpiece_top.dae', 
+        wp_storage_top = ms.spawn_model('src/models/storage_workpiece_top.dae', 
                                         position=(0.5,0.25,0))
         panda_arm.move_linear_z(0.1)
 
@@ -240,7 +240,7 @@ def disassamble(panda_arm,
         panda_hand.move_grippers(0.02)
         ms.remove_model(mounting_plate)
         panda_arm.move_linear_x(-0.1)
-        mounting_plate = ms.spawn_model('src/CollisionObjects/mounting_plate.dae', 
+        mounting_plate = ms.spawn_model('src/models/mounting_plate.dae', 
                                         position=(0.5,0,0.005))
         panda_arm.move_linear_z(0.1)
 
@@ -249,7 +249,7 @@ def disassamble(panda_arm,
         panda_arm.move_to_object(wp_storage_bottom, z_offset=0.25, rotation_deg=45.0)
         ms.remove_model(wp_storage_bottom)
         panda_arm.move_linear_z(-0.1)
-        wp_storage_bottom = ms.spawn_model('src/CollisionObjects/storage_workpiece_bottom.dae', 
+        wp_storage_bottom = ms.spawn_model('src/models/storage_workpiece_bottom.dae', 
                                         position=(0.5,-0.25,0), 
                                         orientation=(0,0,0))
         panda_hand.move_grippers(0.04)
