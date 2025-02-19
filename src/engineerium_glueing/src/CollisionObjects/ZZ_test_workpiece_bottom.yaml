@@ -1,0 +1,24 @@
+collision_object:
+  id: "Bauteil_unten"
+  header:
+    frame_id: "world"  # Koordinatenrahmen, in dem das Mesh angezeigt wird
+  primitives: []  # Da wir ein Mesh verwenden, lassen wir den primitives-Block leer
+  meshes:
+    - filename: "package://engineerium_tutorial_glueing/src/CollisionObjects/Bauteil_unten.dae"
+      scale: [1.0, 1.0, 1.0]  # Skalieren des Meshes, ggf. Anpassung erforderlich
+  poses:
+    - position:
+        x: 1.0
+        y: 1.0
+        z: 0.0
+      orientation:
+        x: 0.0
+        y: 0.0
+        z: 0.0
+        w: 1.0
+  operation: "ADD"  # ADDITION: Das Objekt wird hinzugefügt. Wenn es entfernt werden soll, REMOVE" verwenden
+  color:
+    r: 1.0
+    g: 0.0
+    b: 0.0
+    a: 1.0

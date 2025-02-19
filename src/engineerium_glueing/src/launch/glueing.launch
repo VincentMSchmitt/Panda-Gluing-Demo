@@ -1,0 +1,24 @@
+<launch>
+    <!-- Set ROS Parameters for MQTT Connector -->
+    <!-- TODO: update topic names -->
+    <param name="glueing/mqtt/mqtt_broker" value="localhost" />
+    <param name="glueing/mqtt/mqtt_port" value="1883" />
+    <param name="glueing/mqtt/topic/speed" value="glueing/mqtt/topic/speed" />
+    <param name="glueing/mqtt/topic/wait_time" value="glueing/mqtt/topic/wait_time" />
+
+    <!-- Set ROS Parameters for the glueing process -->
+    <param name="glueing/velocity_scaling" value="0.25" />
+    <param name="glueing/acceleration_scaling" value="0.1" />
+
+    <!-- Optional: Start the MQTT Test Server only if testing:=true -->
+    <arg name="testing" default="false" />
+    <group if="$(arg testing)">
+        <node name="mqtt_testserver" pkg="engineerium_glueing" type="mqtt_testserver.py" output="screen"/>
+    </group>
+
+    <!-- Start the MQTT Connector -->
+    <node name="glueing_mqtt_connector" pkg="engineerium_glueing" type="glueing_mqtt_connector.py" output="screen"/>
+
+    <!-- Start the Glueing Process -->
+    <node name="glueing" pkg="engineerium_glueing" type="glueing.py" output="screen"/>
+</launch>

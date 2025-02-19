@@ -19,7 +19,7 @@ devel_isolated/
 
 # Ignore all packages but my own
 src/*
-!src/enineerium_glueing/
+!src/engineerium_glueing
 !.rosinstall
 !.rosinstall.bak
 
