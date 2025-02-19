@@ -3,8 +3,8 @@
   <name>engineerium_glueing</name>
   <version>0.1.4</version>
   <description>The engineerium_glueing package used for a simple, dynamic glueing demo.</description>
-  <maintainer email="schmittv@hs-pforzheim.de">Vincent Schmitt</maintainer>
   <license>ECL-2.0</license>
+  <maintainer email="schmittv@hs-pforzheim.de">Vincent Schmitt</maintainer>
   <author email="schmittv@hs-pforzheim.de">Vincent Schmitt</author>
 
   <!-- Buildtool Dependencies -->
